@@ -1,0 +1,350 @@
+:root {
+  color-scheme: light;
+  --fundo: #f4f6f2;
+  --superficie: #fff;
+  --texto: #142d2a;
+  --texto-suave: #51625f;
+  --linha: #d9e2dc;
+  --verde: #104943;
+  --largura: 70rem;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 3px solid #14766c;
+  outline-offset: 4px;
+}
+
+.barra {
+  background: var(--superficie);
+  border-bottom: 1px solid var(--linha);
+}
+
+.barra-conteudo,
+.pagina {
+  width: min(var(--largura), calc(100% - 3rem));
+  margin-inline: auto;
+}
+
+.barra-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-weight: 700;
+}
+
+.marca span {
+  display: grid;
+  width: 2.125rem;
+  height: 2.125rem;
+  place-items: center;
+  border-radius: 0.55rem;
+  background: var(--verde);
+  color: #eef5e4;
+  font: 1.25rem var(--serif);
+}
+
+.barra nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.barra nav a {
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.5rem;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.barra nav a:hover,
+.barra nav a[aria-current="page"] {
+  background: #e6f0eb;
+  color: var(--verde);
+}
+
+.pagina {
+  padding-block: 3rem 4rem;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 20rem;
+  overflow: hidden;
+  padding: clamp(1.5rem, 6vw, 4.5rem);
+  border-radius: 1.25rem;
+  background: linear-gradient(115deg, #103b36 18%, #155650 100%);
+  color: #fff;
+}
+
+.hero-texto {
+  z-index: 1;
+  max-width: 40rem;
+}
+
+.hero h1,
+.cabecalho-lista h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 6.5vw, 5.1rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+}
+
+.hero p {
+  margin: 1.25rem 0 0;
+  color: #dcebe3;
+  font-size: clamp(1rem, 2.4vw, 1.15rem);
+}
+
+.hero-grafismo {
+  position: absolute;
+  right: -2rem;
+  bottom: -12rem;
+  width: clamp(17rem, 44vw, 35rem);
+  aspect-ratio: 1;
+  transform: rotate(-24deg) scaleX(0.8);
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 16px,
+    rgb(210 237 202 / 27%) 17px 18px,
+    transparent 19px 30px
+  );
+  mask-image: radial-gradient(circle, #000 20%, transparent 69%);
+  pointer-events: none;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+
+.atalhos {
+  margin-top: 1.25rem;
+}
+
+.tema-alunos {
+  --destaque: #185a50;
+  --destaque-suave: #e3f0e9;
+}
+
+.tema-cursos {
+  --destaque: #775015;
+  --destaque-suave: #f8edd8;
+}
+
+.tema-professores {
+  --destaque: #445188;
+  --destaque-suave: #eceefa;
+}
+
+.atalho,
+.registro,
+.estado {
+  padding: 1.5rem;
+  border: 1px solid var(--linha);
+  border-radius: 0.875rem;
+  background: var(--superficie);
+}
+
+.atalho {
+  min-height: 10rem;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.atalho:hover {
+  border-color: var(--destaque);
+  box-shadow: 0 0.45rem 1.35rem rgb(20 45 42 / 9%);
+}
+
+.icone {
+  position: relative;
+  display: block;
+  width: 2.625rem;
+  height: 2.625rem;
+  flex: none;
+  border-radius: 0.65rem;
+  background: var(--destaque-suave);
+  color: var(--destaque);
+}
+
+.icone::before,
+.icone::after {
+  position: absolute;
+  left: 50%;
+  width: var(--largura-icone);
+  height: var(--altura-icone);
+  transform: translateX(-50%);
+  content: "";
+}
+
+.tema-alunos .icone::before {
+  top: 0.58rem;
+  --largura-icone: 0.52rem;
+  --altura-icone: 0.52rem;
+  border: 1.6px solid;
+  border-radius: 50%;
+}
+
+.tema-alunos .icone::after {
+  bottom: 0.58rem;
+  --largura-icone: 1.04rem;
+  --altura-icone: 0.46rem;
+  border: 1.6px solid;
+  border-radius: 0.5rem 0.5rem 0.15rem 0.15rem;
+}
+
+.tema-cursos .icone::before {
+  top: 0.73rem;
+  --largura-icone: 1.21rem;
+  --altura-icone: 0.98rem;
+  border: 1.6px solid;
+  border-radius: 0.16rem 0.16rem 0.24rem 0.24rem;
+}
+
+.tema-cursos .icone::after {
+  top: 0.76rem;
+  --largura-icone: 1.6px;
+  --altura-icone: 1rem;
+  background: currentColor;
+}
+
+.tema-professores .icone::before {
+  top: 0.67rem;
+  --largura-icone: 1.22rem;
+  --altura-icone: 0.77rem;
+  border: 1.6px solid;
+  border-radius: 0.18rem;
+}
+
+.tema-professores .icone::after {
+  bottom: 0.58rem;
+  --largura-icone: 0.66rem;
+  --altura-icone: 0.25rem;
+  border-bottom: 1.6px solid;
+  background: linear-gradient(currentColor, currentColor) center / 1.6px 100% no-repeat;
+}
+
+.atalho h2,
+.registro h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.atalho h2 {
+  margin-top: 0.85rem;
+}
+
+.atalho p {
+  margin: 0.3rem 0 0;
+  color: var(--texto-suave);
+}
+
+.cabecalho-lista {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.75rem;
+}
+
+.cabecalho-lista h1 {
+  font-size: clamp(2.3rem, 5.5vw, 4.25rem);
+}
+
+.registro {
+  border-top: 3px solid var(--destaque);
+}
+
+.registro dl {
+  margin: 1rem 0 0;
+}
+
+.registro dt {
+  color: var(--destaque);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.registro dd {
+  margin: 0.2rem 0 0;
+  color: var(--texto-suave);
+  overflow-wrap: anywhere;
+}
+
+.estado {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.estado-erro {
+  border-color: #edd1cc;
+  background: #fff7f5;
+  color: #812d22;
+}
+
+@media (max-width: 38rem) {
+  .barra-conteudo,
+  .pagina {
+    width: calc(100% - 2rem);
+  }
+
+  .barra-conteudo {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+  }
+
+  .barra nav a {
+    padding-inline: 0.65rem;
+  }
+
+  .pagina {
+    padding-top: 1.75rem;
+  }
+
+  .hero {
+    min-height: 15rem;
+  }
+
+  .hero-grafismo {
+    right: -4rem;
+    bottom: -6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atalho {
+    transition: none;
+  }
+}
