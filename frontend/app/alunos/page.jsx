@@ -25,7 +25,7 @@ export default function AlunosPage() {
   }, []);
 
   return (
-    <ListaRegistros titulo="Alunos" tema="alunos" total={alunos?.length} erro={erro}>
+    <ListaRegistros titulo="Alunos" total={alunos?.length} erro={erro}>
       {alunos?.map((aluno) => <AlunoCard key={aluno.id} aluno={aluno} />)}
     </ListaRegistros>
   );

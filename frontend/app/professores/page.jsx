@@ -25,7 +25,7 @@ export default function ProfessoresPage() {
   }, []);
 
   return (
-    <ListaRegistros titulo="Professores" tema="professores" total={professores?.length} erro={erro}>
+    <ListaRegistros titulo="Professores" total={professores?.length} erro={erro}>
       {professores?.map((professor) => <ProfessorCard key={professor.id} professor={professor} />)}
     </ListaRegistros>
   );

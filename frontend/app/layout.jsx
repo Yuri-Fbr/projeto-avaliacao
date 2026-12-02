@@ -1,5 +1,8 @@
+import Box from "@mui/material/Box";
+import Container from "@mui/material/Container";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import Navegacao from "../components/Navegacao";
-import "./globals.css";
+import Tema from "../components/Tema";
 
 export const metadata = {
   title: "Sistema Acadêmico",
@@ -10,8 +13,16 @@ export default function Layout({ children }) {
   return (
     <html lang="pt-BR">
       <body>
-        <Navegacao />
-        <main className="pagina">{children}</main>
+        <AppRouterCacheProvider>
+          <Tema>
+            <Navegacao />
+            <Box component="main">
+              <Container maxWidth="lg" sx={{ py: { xs: 3, sm: 5 } }}>
+                {children}
+              </Container>
+            </Box>
+          </Tema>
+        </AppRouterCacheProvider>
       </body>
     </html>
   );

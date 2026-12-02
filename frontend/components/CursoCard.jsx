@@ -1,11 +1,5 @@
+import RegistroCard from "./RegistroCard";
+
 export default function CursoCard({ curso }) {
-  return (
-    <article className="registro">
-      <h2>{curso.nome}</h2>
-      <dl>
-        <dt>Duração</dt>
-        <dd>{curso.duracao}</dd>
-      </dl>
-    </article>
-  );
+  return <RegistroCard nome={curso.nome} rotulo="Duração" valor={curso.duracao} />;
 }

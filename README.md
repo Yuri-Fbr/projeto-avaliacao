@@ -1,6 +1,6 @@
 # Sistema Acadêmico Simplificado
 
-A API Express mantém alunos, cursos e professores em memória. O frontend Next.js lista os três recursos consultando a API.
+A API Express mantém alunos, cursos e professores em memória. O frontend Next.js lista os três recursos consultando a API e usa Material UI para os componentes da interface.
 
 ## Como rodar
 

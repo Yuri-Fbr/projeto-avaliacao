@@ -25,7 +25,7 @@ export default function CursosPage() {
   }, []);
 
   return (
-    <ListaRegistros titulo="Cursos" tema="cursos" total={cursos?.length} erro={erro}>
+    <ListaRegistros titulo="Cursos" total={cursos?.length} erro={erro}>
       {cursos?.map((curso) => <CursoCard key={curso.id} curso={curso} />)}
     </ListaRegistros>
   );
